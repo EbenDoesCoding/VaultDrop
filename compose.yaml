@@ -15,7 +15,7 @@ services:
   db:
     ports:
       - "127.0.0.1:5432:5432"
-    image: docker.io/library/postgres:16
+    image: docker.io/library/postgres:19
     environment:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: vaultdrop
@@ -28,7 +28,7 @@ services:
       retries: 5
 
   test-db:
-    image: docker.io/library/postgres:16
+    image: docker.io/library/postgres:19
     profiles: [test]
     environment:
       POSTGRES_PASSWORD: postgres
