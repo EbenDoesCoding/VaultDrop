@@ -1,6 +1,6 @@
 # VaultDrop
 
-Share passwords, tokens and keys through links that self-destruct.
+Vault Drop is an open source secret sharing application. You can share passwords, tokens and keys through links that self-destruct.
 
 **Website:** _coming soon_
 
