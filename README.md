@@ -63,7 +63,7 @@ Python 3.12+, FastAPI, PostgreSQL 16, HTML/CSS/JavaScript, Docker Compose, uv, M
 You need Git, Docker with Compose, [uv](https://docs.astral.sh/uv/) and Make. On Windows, we suggest WSL.
 
 ```bash
-git clone <REPOSITORY_URL> vaultdrop
+git clone <https://github.com/EbenDoesCoding/VaultDrop.git> vaultdrop
 cd vaultdrop
 make install
 make run
