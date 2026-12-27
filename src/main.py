@@ -3,11 +3,13 @@ import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+# FastAPI Imports
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+# Absolute Imports
 from src import service
 from src.crypto import check_key
 from src.db import init_db
@@ -18,21 +20,25 @@ logger = logging.getLogger("vaultdrop")
 
 
 async def _purge_loop():
+    """Cleaner Function to remove expired tokens"""
     while True:
         try:
+            # runs the purge in a different thread
             await asyncio.to_thread(service.purge_expired)
         except Exception:
             logger.exception("Purge failed")
+        # wait 60 secs (this function only) and restart
         await asyncio.sleep(PURGE_INTERVAL_SECONDS)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    check_key()
+    """Starts the app and keeps it running"""
+    check_key()  # checks for valid DROP_KEY
     init_db()
     task = asyncio.create_task(_purge_loop())
     yield
-    task.cancel()
+    task.cancel()  # ends everything cleanly
 
 
 app = FastAPI(title="VaultDrop", lifespan=lifespan)

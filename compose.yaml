@@ -1,10 +1,19 @@
 ---
 services:
+  caddy:
+    image: docker.io/library/caddy:2
+    ports:
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
   app:
     build: .
-    ports:
-      - "3000:3000"
-
     environment:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/vaultdrop
       DROP_KEY: "${DROP_KEY:-}"
@@ -13,9 +22,9 @@ services:
         condition: service_healthy
 
   db:
+    image: docker.io/library/postgres:16
     ports:
       - "127.0.0.1:5432:5432"
-    image: docker.io/library/postgres:19
     environment:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: vaultdrop
@@ -28,7 +37,7 @@ services:
       retries: 5
 
   test-db:
-    image: docker.io/library/postgres:19
+    image: docker.io/library/postgres:16
     profiles: [test]
     environment:
       POSTGRES_PASSWORD: postgres
@@ -45,3 +54,5 @@ services:
 
 volumes:
   pgdata:
+  caddy_data:
+  caddy_config:
