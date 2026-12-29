@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 # FastAPI Imports
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 # Absolute Imports
 from src import service
 from src.crypto import check_key
-from src.db import init_db
+from src.db import init_db, is_db_up
 from src.routes import router
 
 PURGE_INTERVAL_SECONDS = 60
@@ -51,8 +51,11 @@ async def validation_error_handler(request: Request, exc: RequestValidationError
 
 
 @app.get("/health")
-def health():
-    return {"status": "ok"}
+def health(response: Response):
+    if is_db_up():
+        return {"status": "ok"}
+    response.status_code = 503
+    return {"status": "unavailable"}
 
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"

@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from src import service
+from src import main, service
 from src.main import app
 
 
@@ -22,7 +22,8 @@ def test_stylesheet():
     assert response.headers["content-type"].startswith("text/css")
 
 
-def test_frontend_keeps_api_routes_reachable():
+def test_frontend_keeps_api_routes_reachable(monkeypatch):
+    monkeypatch.setattr(main, "is_db_up", lambda: True)
     client = TestClient(app)
 
     assert client.get("/health").json() == {"status": "ok"}

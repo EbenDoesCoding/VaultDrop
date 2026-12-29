@@ -1,10 +1,10 @@
 *.un~
 .env
+*.swp
 node_modules/
 coverage/
 .nyc_output/
 dist/
-*.env
 *.class
 .venv/
 __pycache__/
