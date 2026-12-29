@@ -63,8 +63,9 @@ Python 3.12+, FastAPI, PostgreSQL 16, HTML/CSS/JavaScript, Docker Compose, uv, M
 You need Git, Docker with Compose, [uv](https://docs.astral.sh/uv/) and Make. On Windows, we suggest WSL.
 
 ```bash
-git clone <REPOSITORY_URL> vaultdrop
+git clone <https://github.com/EbenDoesCoding/VaultDrop.git> vaultdrop
 cd vaultdrop
+make help # lists available commands in the Makefile
 make install
 make run
 ```
@@ -116,7 +117,7 @@ Returns `200` with `{"secret": "hunter2"}`. This uses up one view.
 | `404` | Unknown token, or an expired drop already purged |
 | `410` | Drop expired or already used |
 
-`GET /health` returns `{"status": "ok"}`. Interactive API docs are at `/docs`.
+`GET /health` returns `{"status": "ok"}`. API docs are at `/docs`.
 
 ## Contributing
 
@@ -130,9 +131,9 @@ Bug reports and fixes are welcome as long as all rules in CONTRIBUTING.md & Code
 6. Commit, push, and open a merge request into `main`.
 
 ```bash
-git clone <YOUR_FORK_URL> vaultdrop
+git clone <https://github.com/EbenDoesCoding/VaultDrop.git> vaultdrop
 cd vaultdrop
-git switch -c fix/short-description
+git switch -c "fix/short-description"
 # edit, then:
 git add -A
 git commit -m "Fix: short description"

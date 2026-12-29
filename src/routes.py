@@ -5,6 +5,7 @@ from fastapi import APIRouter, HTTPException, Path, Response
 from src import service
 from src.models import DropCreate, DropCreated, DropOut
 
+# attaches a rule to Token
 Token = Annotated[str, Path(min_length=20, max_length=100)]
 
 router = APIRouter(prefix="/drops")
@@ -12,13 +13,16 @@ router = APIRouter(prefix="/drops")
 
 @router.post("", response_model=DropCreated, status_code=201)
 def create_drop(body: DropCreate, response: Response):
+    """Create a drop using the secret, views and ttl"""
+    # do not cache the token
     response.headers["Cache-Control"] = "no-store"
     token = service.create_drop(body.secret, body.max_views, body.ttl_seconds)
-    return {"token": token}
+    return {"token": token}  # json data response
 
 
 @router.get("/{token}", response_model=DropOut)
 def open_drop(token: Token, response: Response):
+    """Return the secret using the token, checking for expiry and other details"""
     response.headers["Cache-Control"] = "no-store"
     try:
         return {"secret": service.consume_drop(token)}

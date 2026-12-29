@@ -22,3 +22,13 @@ def init_db():
                 created_at TIMESTAMPTZ NOT NULL DEFAULT now()
             )
         """)
+
+
+def is_db_up() -> bool:
+    try:
+        with get_connection() as conn:
+            conn.execute("""
+			SELECT 1""")
+        return True
+    except psycopg.Error:
+        return False
