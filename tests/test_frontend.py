@@ -28,7 +28,7 @@ def test_frontend_keeps_api_routes_reachable(monkeypatch):
 
     assert client.get("/health").json() == {"status": "ok"}
     assert client.post("/drops", json={}).status_code == 400
-    assert client.get("/drops/too-short").status_code == 400
+    assert client.post("/drops/too-short/open").status_code == 400
 
 
 def test_missing_asset():
@@ -79,6 +79,6 @@ def test_share_page_only_consumes_a_view_when_api_is_called(monkeypatch):
     assert "example secret" not in landing.text
     assert consumed == []
 
-    revealed = client.get(f"/drops/{token}")
+    revealed = client.post(f"/drops/{token}/open")
     assert revealed.json() == {"secret": "example secret"}
     assert consumed == [token]
