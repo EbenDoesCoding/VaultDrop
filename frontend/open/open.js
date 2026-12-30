@@ -14,7 +14,7 @@ reveal.addEventListener("click", async () => {
   reveal.disabled = true;
   status.textContent = "Opening drop…";
   try {
-    const response = await fetch(`/drops/${token}`, { cache: "no-store" });
+    const response = await fetch(`/drops/${token}/open`, { cache: "no-store" });
     if (response.status === 404 || response.status === 410) {
       status.textContent = "This drop is unavailable. It may have expired or run out of views.";
       return;
