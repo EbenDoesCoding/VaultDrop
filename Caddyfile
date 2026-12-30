@@ -1,0 +1,8 @@
+localhost {
+	reverse_proxy app:3000
+	header {
+		# doesn't allow clients to guess media type
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+}
