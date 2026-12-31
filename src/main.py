@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import re
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -17,6 +18,18 @@ from src.routes import router
 
 PURGE_INTERVAL_SECONDS = 60
 logger = logging.getLogger("vaultdrop")
+TOKEN_IN_PATH = re.compile(r"/(drops|open)/[\w-]{20,}")
+
+
+class RedactToken(logging.Filter):
+    def filter(self, record):
+        args = list(record.args)
+        args[2] = TOKEN_IN_PATH.sub(r"/\1/***", args[2])
+        record.args = tuple(args)
+        return True
+
+
+logging.getLogger("uvicorn.access").addFilter(RedactToken())
 
 
 async def _purge_loop():
