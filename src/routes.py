@@ -20,7 +20,7 @@ def create_drop(body: DropCreate, response: Response):
     return {"token": token}  # json data response
 
 
-@router.get("/{token}", response_model=DropOut)
+@router.post("/{token}/open", response_model=DropOut, status_code=200)
 def open_drop(token: Token, response: Response):
     """Return the secret using the token, checking for expiry and other details"""
     response.headers["Cache-Control"] = "no-store"
