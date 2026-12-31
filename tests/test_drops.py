@@ -88,3 +88,8 @@ def test_purge_removes_expired(client):
     with get_connection() as conn:
         conn.execute("UPDATE drops SET expires_at = now() - interval '1 second'")
     assert service.purge_expired() == 1
+
+
+def test_create_rejects_extra_input(client):
+    assert make(client, secret="x", colour="red").status_code == 400
+    assert make(client, secret="x", max_view="12").status_code == 400
